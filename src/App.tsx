@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import VturbPlayer from '@/VturbPlayer';
 import { captureTracking, buildCheckoutUrl } from '@/tracking';
 import {
@@ -6,16 +6,21 @@ import {
   Menu,
 } from '@/Icons';
 
-import OfferSection from '@/OfferSection';
+const OfferSection = lazy(() => import('@/OfferSection'));
 
 const navItems = ['CNN Headlines', 'CNN Shorts', 'TV Shows A-Z', 'CNN 10', 'TV Schedule'];
+
+const PITCH_SECONDS = 2760; // 46:00 on the video clock, not elapsed visit time.
 
 function CnnMark() {
   return <span className="cnn-mark" aria-label="CNN">CNN</span>;
 }
 
 function App() {
-  const ignoreVideoProgress = useCallback((_time: number) => {}, []);
+  const [offerVisible, setOfferVisible] = useState(false);
+  const revealOfferAtTime = useCallback((time: number) => {
+    if (Number.isFinite(time) && time >= PITCH_SECONDS) setOfferVisible(true);
+  }, []);
   const tracking = useMemo(() => typeof window === 'undefined' ? {} : captureTracking(), []);
 
   const checkoutLinks = useMemo(() => ({
@@ -41,10 +46,6 @@ function App() {
       </header>
 
       <main id="top">
-        <div id="oferta-escondida" className="offer-section is-visible" aria-hidden="false">
-          <OfferSection checkoutLinks={checkoutLinks} />
-        </div>
-
         <section className="watch-section">
           <header className="article-header">
             <div className="article-kicker">REPORT:</div>
@@ -52,10 +53,13 @@ function App() {
             <p>After forgetting what year it was during a trip, Katie Couric found relief in a 13-second at-home protocol that cleared her brain fog in days.</p>
           </header>
           <div className="player vturb-player-frame" role="region" aria-label="VTurb video player">
-            <VturbPlayer onProgress={ignoreVideoProgress} />
+            <VturbPlayer onProgress={revealOfferAtTime} />
           </div>
         </section>
 
+        <div id="oferta-escondida" className={`offer-section${offerVisible ? ' is-visible' : ''}`} hidden={!offerVisible} aria-hidden={!offerVisible}>
+          {offerVisible && <Suspense fallback={null}><OfferSection checkoutLinks={checkoutLinks} /></Suspense>}
+        </div>
       </main>
     </div>
   );
