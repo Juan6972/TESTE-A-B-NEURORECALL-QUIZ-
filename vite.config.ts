@@ -12,7 +12,7 @@ export default defineConfig({
       apply: 'build',
       enforce: 'post',
       generateBundle(_options, bundle) {
-        // Inline the entry stylesheet, including the offer shown above the video.
+        // Only inline the entry stylesheet; lazy offer CSS remains a separate chunk.
         const html = bundle['index.html'];
         if (html?.type !== 'asset' || typeof html.source !== 'string') return;
         html.source = html.source.replace(
