@@ -13,7 +13,7 @@ function ProductImage({ bottles, featured }: { bottles: 2 | 3 | 6; featured: boo
       <source type="image/webp" srcSet={sources('webp')} sizes={sizes} />
       <img className={`offer-product-image${featured ? ' offer-product-image-featured' : ''}`}
         src={images[512].webp} srcSet={sources('webp')} sizes={sizes}
-        width={768} height={768} loading="eager" fetchPriority="high" decoding="async"
+        width={768} height={768} loading="lazy" decoding="async"
         alt={`Memo Vance Pro ${bottles} bottle package`} />
     </picture>
   );
