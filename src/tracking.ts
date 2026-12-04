@@ -47,13 +47,25 @@ export function buildCheckoutUrl(baseUrl: string, tracking: Record<string, strin
   return url.toString();
 }
 
+type HomeMetaEvent = ['VideoStart'] | ['InitiateCheckout', { value: number; currency: 'USD'; num_items: number }];
+
+export function trackHomeMetaEvent(...event: HomeMetaEvent) {
+  if (window.location.pathname !== '/') return;
+  const { fbq } = window as Window & { fbq?: (...args: unknown[]) => void };
+  if (event[0] === 'VideoStart') {
+    fbq?.('trackSingleCustom', '1480501667386584', event[0]);
+  } else {
+    fbq?.('trackSingle', '1480501667386584', ...event);
+  }
+}
+
 let lastCheckoutAt = -Infinity;
 
 export function recordCheckout(value: number, numItems: number) {
+  trackHomeMetaEvent('InitiateCheckout', { value, currency: 'USD', num_items: numItems });
   const now = Date.now();
   if (now - lastCheckoutAt < 1000) return;
   lastCheckoutAt = now;
-  // Reporting only: the application does not send Meta browser or CAPI events.
   // Keep the existing payload shape for any independent GTM analytics tags.
   const target = window as unknown as { dataLayer?: unknown[] };
   target.dataLayer = target.dataLayer || [];

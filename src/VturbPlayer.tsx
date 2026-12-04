@@ -19,12 +19,13 @@ interface SmartPlayer extends HTMLElement {
   unmute(): void;
 }
 
-export default function VturbPlayer({ onProgress }: { onProgress: (time: number) => void }) {
+export default function VturbPlayer({ onPlaybackStart }: { onPlaybackStart: () => void }) {
   const playerRef = useRef<SmartPlayer | null>(null);
   const [initialProgress] = useState(readProgress);
   const [resumeProgress, setResumeProgress] = useState(initialProgress);
   const waitingForChoice = useRef(Boolean(initialProgress));
   const hasEnded = useRef(false);
+  const playbackStarted = useRef(false);
   const isReady = useRef(false);
   const [ready, setReady] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -81,7 +82,10 @@ export default function VturbPlayer({ onProgress }: { onProgress: (time: number)
       if (waitingForChoice.current || hasEnded.current) return;
       const time = (event as CustomEvent<{ time: number }>).detail.time;
       if (!Number.isFinite(time)) return;
-      onProgress(time);
+      if (!playbackStarted.current && !player.paused) {
+        playbackStarted.current = true;
+        onPlaybackStart();
+      }
       if (Number.isFinite(player.duration) && player.duration > 0 && time >= player.duration - 5) {
         clearProgress();
         return;
@@ -147,7 +151,7 @@ export default function VturbPlayer({ onProgress }: { onProgress: (time: number)
       window.removeEventListener('pageshow', onPageShow);
       script.removeEventListener('error', onScriptError);
     };
-  }, [onProgress]);
+  }, [onPlaybackStart]);
 
   const startPlayback = async (restart: boolean) => {
     const player = playerRef.current;
@@ -166,7 +170,7 @@ export default function VturbPlayer({ onProgress }: { onProgress: (time: number)
       await player.play();
       // VTurb logs some playback failures instead of rejecting play().
       if (player.paused) throw new Error('VTurb playback did not start');
-      onProgress(time);
+      onPlaybackStart(time);
       setResumeProgress(null);
     } catch {
       waitingForChoice.current = true;

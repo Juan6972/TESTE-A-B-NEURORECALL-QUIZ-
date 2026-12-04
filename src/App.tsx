@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import VturbPlayer from '@/VturbPlayer';
-import { captureTracking, buildCheckoutUrl } from '@/tracking';
+import { captureTracking, buildCheckoutUrl, trackHomeMetaEvent } from '@/tracking';
 import {
   Headphones,
   Menu,
@@ -8,7 +8,7 @@ import {
 
 import OfferSection from '@/OfferSection';
 
-const ignoreVideoProgress = () => {};
+const trackVideoStart = () => trackHomeMetaEvent('VideoStart');
 
 const navItems = ['CNN Headlines', 'CNN Shorts', 'TV Shows A-Z', 'CNN 10', 'TV Schedule'];
 
@@ -49,7 +49,7 @@ function App() {
             <p>After forgetting what year it was during a trip, Katie Couric found relief in a 13-second at-home protocol that cleared her brain fog in days.</p>
           </header>
           <div className="player vturb-player-frame" role="region" aria-label="VTurb video player">
-            <VturbPlayer onProgress={ignoreVideoProgress} />
+            <VturbPlayer onPlaybackStart={trackVideoStart} />
           </div>
         </section>
 
