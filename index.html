@@ -16,6 +16,17 @@
       fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
+    <script id="utmify-home-pixel-loader">
+      (function () {
+        if (window.location.pathname !== '/') return;
+        window.pixelId = '6b12c441d067921068bd3ba7';
+        var script = document.createElement('script');
+        script.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#080808" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
