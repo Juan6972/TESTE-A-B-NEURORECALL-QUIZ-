@@ -52,10 +52,12 @@ type HomeMetaEvent = ['VideoStart'] | ['InitiateCheckout', { value: number; curr
 export function trackHomeMetaEvent(...event: HomeMetaEvent) {
   if (window.location.pathname !== '/') return;
   const { fbq } = window as Window & { fbq?: (...args: unknown[]) => void };
-  if (event[0] === 'VideoStart') {
-    fbq?.('trackSingleCustom', '1480501667386584', event[0]);
-  } else {
-    fbq?.('trackSingle', '1480501667386584', ...event);
+  for (const pixelId of ['1480501667386584', '1677449503963304']) {
+    if (event[0] === 'VideoStart') {
+      fbq?.('trackSingleCustom', pixelId, event[0]);
+    } else {
+      fbq?.('trackSingle', pixelId, ...event);
+    }
   }
 }
 
