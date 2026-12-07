@@ -56,7 +56,7 @@ export function trackHomeMetaEvent(...event: HomeMetaEvent) {
     if (event[0] === 'VideoStart') {
       fbq?.('trackSingleCustom', pixelId, event[0]);
     } else {
-      fbq?.('trackSingle', pixelId, ...event);
+      if (pixelId === '1677449503963304') fbq?.('trackSingle', pixelId, ...event);
     }
   }
 }

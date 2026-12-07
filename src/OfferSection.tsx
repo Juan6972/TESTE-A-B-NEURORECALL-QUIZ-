@@ -42,7 +42,7 @@ export default function OfferSection({ checkoutLinks }: { checkoutLinks: { two: 
                     <li>15% DISCOUNT</li>
                     <li>60-DAY GUARANTEE</li>
                   </ul>
-                  <a className="offer-button offer-button-standard" href={checkoutLinks.two} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(158, 2)}>BUY NOW</a>
+                  <a data-track="cta" className="offer-button offer-button-standard" href={checkoutLinks.two} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(158, 2)}>BUY NOW</a>
                   <PaymentMethods />
                 </div>
               </article>
@@ -59,7 +59,7 @@ export default function OfferSection({ checkoutLinks }: { checkoutLinks: { two: 
                     <li>50% DISCOUNT</li>
                     <li>60-DAY GUARANTEE</li>
                   </ul>
-                  <a className="offer-button offer-button-featured" href={checkoutLinks.six} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(294, 6)}>BUY NOW</a>
+                  <a data-track="cta" className="offer-button offer-button-featured" href={checkoutLinks.six} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(294, 6)}>BUY NOW</a>
                   <PaymentMethods />
                 </div>
               </article>
@@ -75,7 +75,7 @@ export default function OfferSection({ checkoutLinks }: { checkoutLinks: { two: 
                     <li>30% DISCOUNT</li>
                     <li>60-DAY GUARANTEE</li>
                   </ul>
-                  <a className="offer-button offer-button-standard" href={checkoutLinks.three} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(207, 3)}>BUY NOW</a>
+                  <a data-track="cta" className="offer-button offer-button-standard" href={checkoutLinks.three} target="_blank" rel="noopener noreferrer" onClick={() => recordCheckout(207, 3)}>BUY NOW</a>
                   <PaymentMethods />
                 </div>
               </article>
