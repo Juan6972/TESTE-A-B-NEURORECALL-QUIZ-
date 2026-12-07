@@ -23,6 +23,17 @@ export default defineConfig({
             return `<style>${css.source.replace(/<\/style/gi, '<\\/style')}</style>`;
           },
         );
+        const thinayHtml = html.source
+          .replace(/data-key="0d44ff80b14862171ef49765452333d1c884899185145a97" data-lander="Memovance PRO"/,
+            'data-key="ce90de7ecff166a87344f05a786bd32cff86537432adb73b" data-lander="memovance-thinay"')
+          .replace(/<!-- Meta Pixel Code -->[\s\S]*?<!-- End Meta Pixel Code -->/, '')
+          .replace(/<script id="utmify-home-pixel-loader">[\s\S]*?<\/script>/, '')
+          .replace(/<script id="neurorecall-utmify-utms-loader"[^>]*><\/script>/, '');
+        if (!thinayHtml.includes('data-lander="memovance-thinay"') ||
+            thinayHtml.includes('data-lander="Memovance PRO"') || thinayHtml.includes('1677449503963304')) {
+          throw new Error('Thinay landing page tracking configuration is invalid');
+        }
+        this.emitFile({ type: 'asset', fileName: 'memovance-thinay.html', source: thinayHtml });
       },
     },
     {

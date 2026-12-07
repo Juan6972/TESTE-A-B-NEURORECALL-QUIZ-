@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/memovance-thinay",
+      "destination": "/memovance-thinay.html"
+    },
+    {
       "source": "/a",
       "destination": "/index.html"
     },
