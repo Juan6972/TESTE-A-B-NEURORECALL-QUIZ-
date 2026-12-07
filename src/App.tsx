@@ -20,9 +20,9 @@ function App() {
   const tracking = useMemo(() => typeof window === 'undefined' ? {} : captureTracking(), []);
 
   const checkoutLinks = useMemo(() => ({
-    two: buildCheckoutUrl('https://www.jvzoo.com/b/117515/446317/99?aid=3640757', tracking),
-    six: buildCheckoutUrl('https://www.jvzoo.com/b/117515/446321/99?aid=3640757', tracking),
-    three: buildCheckoutUrl('https://www.jvzoo.com/b/117515/446319/99?aid=3640757', tracking),
+    two: buildCheckoutUrl('https://www.paggins.com/checkout/3d56ba33-c50b-4db4-a132-517f759667d1?aff=CLICKP09B6', tracking),
+    six: buildCheckoutUrl('https://www.paggins.com/checkout/953efb33-438c-4976-9b1d-f7fba8c577bf?aff=CLICKP09B6', tracking),
+    three: buildCheckoutUrl('https://www.paggins.com/checkout/a895ac5a-1fff-4006-a8e9-2aca5704f768?aff=CLICKP09B6', tracking),
   }), [tracking]);
 
   return (
