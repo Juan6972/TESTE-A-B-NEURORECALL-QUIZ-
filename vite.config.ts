@@ -23,7 +23,10 @@ export default defineConfig({
             return `<style>${css.source.replace(/<\/style/gi, '<\\/style')}</style>`;
           },
         );
+        const visibleOffer = '<div id="oferta-escondida" class="offer-section is-visible">';
+        if (!html.source.includes(visibleOffer)) throw new Error('Missing prerendered offer');
         const thinayHtml = html.source
+          .replace(visibleOffer, '<div id="oferta-escondida" class="offer-section" hidden="">')
           .replace(/data-key="0d44ff80b14862171ef49765452333d1c884899185145a97" data-lander="Memovance PRO"/,
             'data-key="ce90de7ecff166a87344f05a786bd32cff86537432adb73b" data-lander="memovance-thinay"')
           .replace(/<!-- Meta Pixel Code -->[\s\S]*?<!-- End Meta Pixel Code -->/, '')

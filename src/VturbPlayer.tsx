@@ -19,7 +19,7 @@ interface SmartPlayer extends HTMLElement {
   unmute(): void;
 }
 
-export default function VturbPlayer({ onPlaybackStart }: { onPlaybackStart: () => void }) {
+export default function VturbPlayer({ onPlaybackStart, onProgress }: { onPlaybackStart: () => void; onProgress?: (time: number) => void }) {
   const playerRef = useRef<SmartPlayer | null>(null);
   const [initialProgress] = useState(readProgress);
   const [resumeProgress, setResumeProgress] = useState(initialProgress);
@@ -82,6 +82,7 @@ export default function VturbPlayer({ onPlaybackStart }: { onPlaybackStart: () =
       if (waitingForChoice.current || hasEnded.current) return;
       const time = (event as CustomEvent<{ time: number }>).detail.time;
       if (!Number.isFinite(time)) return;
+      if (!player.paused) onProgress?.(time);
       if (!playbackStarted.current && !player.paused) {
         playbackStarted.current = true;
         onPlaybackStart();
@@ -151,7 +152,7 @@ export default function VturbPlayer({ onPlaybackStart }: { onPlaybackStart: () =
       window.removeEventListener('pageshow', onPageShow);
       script.removeEventListener('error', onScriptError);
     };
-  }, [onPlaybackStart]);
+  }, [onPlaybackStart, onProgress]);
 
   const startPlayback = async (restart: boolean) => {
     const player = playerRef.current;
@@ -170,7 +171,11 @@ export default function VturbPlayer({ onPlaybackStart }: { onPlaybackStart: () =
       await player.play();
       // VTurb logs some playback failures instead of rejecting play().
       if (player.paused) throw new Error('VTurb playback did not start');
-      onPlaybackStart(time);
+      onProgress?.(time);
+      if (!playbackStarted.current) {
+        playbackStarted.current = true;
+        onPlaybackStart();
+      }
       setResumeProgress(null);
     } catch {
       waitingForChoice.current = true;

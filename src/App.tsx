@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import VturbPlayer from '@/VturbPlayer';
 import { captureTracking, buildCheckoutUrl, trackHomeMetaEvent } from '@/tracking';
 import {
@@ -16,7 +16,16 @@ function CnnMark() {
   return <span className="cnn-mark" aria-label="CNN">CNN</span>;
 }
 
+const PITCH_SECONDS = 46 * 60;
+
 function App() {
+  const showOfferAtPitch = typeof document !== 'undefined' &&
+    document.querySelector('script[data-lander="memovance-thinay"]') !== null;
+  const [pitchReached, setPitchReached] = useState(false);
+  const revealOfferAtPitch = useCallback((time: number) => {
+    if (time >= PITCH_SECONDS) setPitchReached(true);
+  }, []);
+  const offerVisible = !showOfferAtPitch || pitchReached;
   const tracking = useMemo(() => typeof window === 'undefined' ? {} : captureTracking(), []);
 
   const checkoutLinks = useMemo(() => ({
@@ -49,11 +58,11 @@ function App() {
             <p>After forgetting what year it was during a trip, Katie Couric found relief in a 13-second at-home protocol that cleared her brain fog in days.</p>
           </header>
           <div className="player vturb-player-frame" role="region" aria-label="VTurb video player">
-            <VturbPlayer onPlaybackStart={trackVideoStart} />
+            <VturbPlayer onPlaybackStart={trackVideoStart} onProgress={showOfferAtPitch ? revealOfferAtPitch : undefined} />
           </div>
         </section>
 
-        <div id="oferta-escondida" className="offer-section is-visible">
+        <div id="oferta-escondida" className={offerVisible ? "offer-section is-visible" : "offer-section"} hidden={!offerVisible}>
           <OfferSection checkoutLinks={checkoutLinks} />
         </div>
       </main>
