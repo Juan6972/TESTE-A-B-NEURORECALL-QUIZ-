@@ -19,13 +19,11 @@ function CnnMark() {
 const PITCH_SECONDS = 46 * 60;
 
 function App() {
-  const showOfferAtPitch = typeof document !== 'undefined' &&
-    document.querySelector('script[data-lander="memovance-thinay"]') !== null;
   const [pitchReached, setPitchReached] = useState(false);
   const revealOfferAtPitch = useCallback((time: number) => {
     if (time >= PITCH_SECONDS) setPitchReached(true);
   }, []);
-  const offerVisible = !showOfferAtPitch || pitchReached;
+  const offerVisible = pitchReached;
   const tracking = useMemo(() => typeof window === 'undefined' ? {} : captureTracking(), []);
 
   const checkoutLinks = useMemo(() => ({
@@ -58,7 +56,7 @@ function App() {
             <p>After forgetting what year it was during a trip, Katie Couric found relief in a 13-second at-home protocol that cleared her brain fog in days.</p>
           </header>
           <div className="player vturb-player-frame" role="region" aria-label="VTurb video player">
-            <VturbPlayer onPlaybackStart={trackVideoStart} onProgress={showOfferAtPitch ? revealOfferAtPitch : undefined} />
+            <VturbPlayer onPlaybackStart={trackVideoStart} onProgress={revealOfferAtPitch} />
           </div>
         </section>
 

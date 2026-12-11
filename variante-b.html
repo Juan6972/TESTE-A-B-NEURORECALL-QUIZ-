@@ -145,7 +145,7 @@
 <button class="vsl-resume-restart" type="button" data-restart="true" disabled>↻ Start over</button>
 </div></div><p id="video-status" class="vsl-resume-status" role="status"></p>
 </div></div></section>
-<section id="oferta-escondida" class="offer-section is-visible" aria-label="NeuroRecall packages" tabindex="-1" lang="en-US">
+<section id="oferta-escondida" class="offer-section" hidden aria-label="NeuroRecall packages" tabindex="-1" lang="en-US">
 <div class="offer-inner"><a class="offer-cta" href="#offer-packages">YES! I want to restore my memory now — choose your package below</a><div class="offer-grid" id="offer-packages" tabindex="-1">
 <article class="offer-card">
  <div class="offer-card-content">
@@ -416,7 +416,7 @@ const questions = [
       result.setAttribute('aria-busy', 'false');
       loading.hidden = true;
       result.hidden = true;
-      offer.focus();
+      if (!offer.hidden) offer.focus();
     }, QUIZ_REVEAL_DELAY_MS);
   }
   showQuestion();
@@ -453,10 +453,16 @@ const questions = [
       }
     }
   });
+  function revealOfferAtPitch(time) {
+    if (time < 46 * 60 || !offer.hidden) return;
+    offer.hidden = false;
+    offer.classList.add('is-visible');
+  }
   player.addEventListener('video:timeupdate', event => {
     if (waitingForChoice || ended) return;
     const time = event.detail?.time;
     if (!Number.isFinite(time)) return;
+    if (!player.paused) revealOfferAtPitch(time);
     if (Number.isFinite(player.duration) && player.duration > 0 && time >= player.duration - 5) clearProgress();
     else if (Date.now() - lastSave >= 2000) { saveProgress(time, player.duration); lastSave = Date.now(); }
   });
@@ -476,6 +482,7 @@ const questions = [
       player.unmute();
       await player.play();
       if (player.paused) throw new Error('Playback did not start');
+      revealOfferAtPitch(time);
       saved = null;
       overlay.hidden = true;
     } catch {
