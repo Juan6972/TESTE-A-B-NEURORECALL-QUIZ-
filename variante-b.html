@@ -122,23 +122,21 @@
 
 
 @media (max-width: 780px) {
-  .player.vturb-player-frame {
-    width: calc(100% + 16px);
-    margin-inline: -8px;
-  }
-
   .vsl-player-shell {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    width: 100%;
+    width: min(100%, 340px, 48svh);
     max-width: none;
     aspect-ratio: 4 / 5;
     background: #080808;
   }
 
-  /* Fit the full 9:16 video inside the wider 4:5 mobile frame. */
+  /* Keep the native 9:16 player inside the 4:5 frame, including after VTurb sets inline sizing. */
   .vturb-player-frame vturb-smartplayer {
-    width: 70.3125%;
+    width: 70.3125% !important;
+    max-width: 70.3125% !important;
+    min-width: 0;
   }
 }
 </style>
