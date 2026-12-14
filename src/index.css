@@ -57,3 +57,24 @@ main { max-width: 1200px; margin: 0 auto; padding: 48px 32px 88px; }
 @media (max-width: 1050px) { .header-inner { gap: 18px; padding: 0 22px; }.main-nav { gap: 17px; }.main-nav a { font-size: 12px; } }
 @media (max-width: 780px) { .site-header { position: relative; }.header-inner { height: 58px; padding: 0 18px; gap: 15px; }.menu-button { display: flex; }.brand { font-size: 18px; }.cnn-mark { font-size: 23px; }.main-nav { display: none; }.header-actions { margin-left: auto; gap: 13px; }.listen-button span { display: none; }.signin-button { padding: 6px 11px; font-size: 13px; } main { display: block; padding: 28px 18px 62px; }.article-header h1 { font-size: 35px; letter-spacing: -1px; }.article-header p { font-size: 16px; }.vsl-player-shell { width: 92%; } }
 @media (max-width: 470px) { .article-header { margin-bottom: 25px; }.article-header h1 { font-size: 30px; }.article-header p { font-size: 15px; line-height: 1.45; } }
+
+@media (max-width: 780px) {
+  .player.vturb-player-frame {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .vsl-player-shell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4 / 5;
+    background: #080808;
+  }
+
+  /* Fit the full 9:16 video inside the wider 4:5 mobile frame. */
+  .vturb-player-frame vturb-smartplayer {
+    width: 70.3125%;
+  }
+}

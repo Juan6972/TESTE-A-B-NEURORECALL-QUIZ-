@@ -120,6 +120,27 @@
 @media (min-width: 781px) { .quiz-section { padding: 32px; margin: 40px auto; } .quiz-loading { margin: 40px auto; } .offer-section { margin-top: 40px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .quiz-spinner, .offer-section.is-visible { animation: none; } .quiz-option { transition: none; } }
 
+
+@media (max-width: 780px) {
+  .player.vturb-player-frame {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .vsl-player-shell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4 / 5;
+    background: #080808;
+  }
+
+  /* Fit the full 9:16 video inside the wider 4:5 mobile frame. */
+  .vturb-player-frame vturb-smartplayer {
+    width: 70.3125%;
+  }
+}
 </style>
 </head>
 
