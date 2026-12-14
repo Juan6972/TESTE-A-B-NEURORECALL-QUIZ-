@@ -55,6 +55,7 @@ function App() {
             <h1>The "Aspen Blackout": How the Most Famous News Anchor Reversed Her Own Memory Loss</h1>
             <p>After forgetting what year it was during a trip, Katie Couric found relief in a 13-second at-home protocol that cleared her brain fog in days.</p>
           </header>
+          {offerVisible && <a className="pitch-claim-cta" href="#kit-6-frascos">CLAIM MY BOTTLES NOW</a>}
           <div className="player vturb-player-frame" role="region" aria-label="VTurb video player">
             <VturbPlayer onPlaybackStart={trackVideoStart} onProgress={revealOfferAtPitch} />
           </div>

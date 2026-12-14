@@ -47,7 +47,7 @@ export default function OfferSection({ checkoutLinks }: { checkoutLinks: { two: 
                 </div>
               </article>
 
-              <article className="offer-card offer-card-featured">
+              <article id="kit-6-frascos" className="offer-card offer-card-featured" tabIndex={-1}>
                 <div className="offer-badge">BEST VALUE!</div>
                 <div className="offer-card-content">
                   <span className="offer-eyebrow">6 BOTTLES</span>
