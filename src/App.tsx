@@ -23,7 +23,9 @@ function App() {
   const revealOfferAtPitch = useCallback((time: number) => {
     if (time >= PITCH_SECONDS) setPitchReached(true);
   }, []);
-  const offerVisible = pitchReached;
+  const previewOffer = typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('preview') === 'pitch-cta';
+  const offerVisible = pitchReached || previewOffer;
   const tracking = useMemo(() => typeof window === 'undefined' ? {} : captureTracking(), []);
 
   const checkoutLinks = useMemo(() => ({

@@ -529,6 +529,9 @@ const questions = [
     document.getElementById('pitch-claim-cta').hidden = false;
     offer.classList.add('is-visible');
   }
+  if (new URLSearchParams(window.location.search).get('preview') === 'pitch-cta') {
+    revealOfferAtPitch(46 * 60);
+  }
   player.addEventListener('video:timeupdate', event => {
     if (waitingForChoice || ended) return;
     const time = event.detail?.time;
