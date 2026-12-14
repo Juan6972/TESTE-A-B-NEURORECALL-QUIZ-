@@ -76,3 +76,26 @@ main { max-width: 1200px; margin: 0 auto; padding: 48px 32px 88px; }
     min-width: 0;
   }
 }
+
+@media (max-width: 780px) {
+  .preview-vsl-4x5 .player.vturb-player-frame {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .preview-vsl-4x5 .vsl-player-shell {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .preview-vsl-4x5 .vturb-player-frame vturb-smartplayer {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
