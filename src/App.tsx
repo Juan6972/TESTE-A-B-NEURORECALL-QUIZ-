@@ -8,7 +8,10 @@ import {
 
 import OfferSection from '@/OfferSection';
 
-const trackVideoStart = () => trackHomeMetaEvent('VideoStart');
+const trackVideoStart = () => {
+  document.dispatchEvent(new Event('memovance:video-play'));
+  trackHomeMetaEvent('VideoStart');
+};
 
 const navItems = ['CNN Headlines', 'CNN Shorts', 'TV Shows A-Z', 'CNN 10', 'TV Schedule'];
 
